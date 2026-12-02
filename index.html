@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indiramurugan S – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0F;--panel:#17171E;--ink:#F5F2EA;--muted:#B5B2AA;--red:#F03A41;--gold:#F6C140}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a0d12 0,var(--bg) 55%) fixed;color:var(--ink);font:400 1.05rem/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.3px,transparent 1.5px);background-size:14px 14px;pointer-events:none;z-index:-1}
+h1,h2,h3,.an{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0;line-height:1.05;text-transform:uppercase}
+a{color:var(--gold);font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.25rem;background:rgba(11,11,15,.85);backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
+nav .an{font-size:1.3rem}nav .links a{color:var(--ink);margin-left:1.1rem;text-decoration:none;font-size:.95rem;transition:color .2s}
+nav .links a:hover{color:var(--gold)}
+main{max-width:1000px;margin:0 auto;padding:5.5rem 1.25rem 7rem}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);text-shadow:5px 5px 0 var(--red)}
+.role{display:inline-block;background:var(--red);color:#fff;padding:.3rem 1rem;transform:skew(-8deg);margin:1rem 0;font:400 1.15rem Anton,sans-serif;letter-spacing:.06em}
+.bubble{background:var(--panel);border:4px solid var(--ink);border-radius:18px;padding:.9rem 1.2rem;font-size:1.2rem;box-shadow:6px 6px 0 var(--gold);max-width:30rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.3rem .9rem;border:2px solid #3ddc84;color:#3ddc84;border-radius:99px;font-weight:600;cursor:default}
+.badge i{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc84;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.photo{border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);transform:rotate(2deg);transition:transform .3s}
+.photo:hover{transform:rotate(0)}.photo img{display:block;width:100%;height:auto}
+.ring{position:relative;height:330px;perspective:1100px;margin:3rem 0 .5rem}
+.spin{position:absolute;inset:0;transform-style:preserve-3d}
+.card3{position:absolute;left:50%;top:20px;width:190px;height:260px;margin-left:-95px;background:linear-gradient(160deg,#2a0f14,var(--panel));border:4px solid var(--ink);box-shadow:0 0 24px rgba(240,58,65,.35);padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;backface-visibility:hidden}
+.card3 b{color:var(--gold);font:400 2.6rem Anton,sans-serif}.card3 span{font-size:.85rem;color:var(--muted)}
+.ctl{text-align:center;color:var(--muted);font-size:.9rem}.ctl button{margin:0 .3rem}
+button,.btn{font:600 .95rem Barlow,sans-serif;background:var(--gold);color:#111;border:3px solid #111;padding:.4rem 1rem;cursor:pointer;box-shadow:3px 3px 0 var(--red);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--red)}
+h2{font-size:2.3rem;display:inline-block;border-bottom:6px solid var(--red);margin:3.5rem 0 1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.6rem}
+.panel{background:var(--panel);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--red);padding:1.2rem 1.4rem;position:relative;transition:transform .2s,box-shadow .2s}
+.panel:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--gold)}
+.panel h3{font-size:1.5rem}.panel .m{color:var(--gold);font-weight:600;margin:.25rem 0 .5rem}.panel p{margin:.4rem 0 .8rem;color:var(--muted)}
+.sk{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1rem;padding:.5rem 0;border-top:2px solid #333}.sk:first-child{border:0}
+.sk b{font:400 1.05rem Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+form{display:grid;gap:.8rem}input,textarea{font:inherit;padding:.6rem .8rem;background:#0B0B0F;color:var(--ink);border:3px solid var(--ink)}
+.contact .links a{display:inline-block;margin:.3rem 1rem .3rem 0}
+.hire{position:fixed;right:1rem;bottom:4.5rem;z-index:25}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.edit,.del{display:none}body.editing .edit{display:inline-block}body.editing .del{display:block}
+.del{position:absolute;top:-14px;right:-10px;background:var(--red);color:#fff;padding:.1rem .6rem}
+body.editing [data-k]{outline:2px dashed var(--gold);outline-offset:3px;cursor:text}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#000;border-top:3px solid var(--gold);padding:.6rem 1rem;display:none;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem}
+#bar .st{margin-right:auto}#bar button{padding:.25rem .8rem}
+dialog{background:var(--panel);color:var(--ink);border:4px solid var(--ink)}dialog::backdrop{background:rgba(0,0,0,.7)}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}footer a{color:var(--muted);font-weight:400}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.sk{grid-template-columns:1fr}nav .links a:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><span class="an">Indiramurugan</span><span class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></span></nav>
+<main id="app"></main>
+<a class="btn hire" href="#contact">Hire me</a>
+<div id="bar"></div>
+<dialog id="login"><form id="lf"><h3>Admin login</h3><input id="le" type="email" placeholder="Email" required><input id="lp" type="password" placeholder="Password" required><div><button>Log in</button> <button type="button" onclick="login.close()">Cancel</button></div><small id="lerr"></small></form></dialog>
+<script type="application/json" id="d">{"name":"Indiramurugan S","role":"Python · SQL · Power BI","tagline":"I turn raw numbers into stories people can act on.","open":true,"about":"I work with Python, SQL, Pandas, NumPy and Power BI. Through independent projects I have practised data cleaning, exploratory analysis, visualisation and building interactive dashboards. I enjoy finding trends in datasets and turning them into clear insights. I’m looking for an entry-level role where I can apply these skills to real business problems.","contact":{"email":"indiramurugann@gmail.com","phone":"+91 7397408725","linkedin":"https://www.linkedin.com/in/indiramurugan-s-320b7b3bb/","github":"https://github.com/Abi2720","naukri":"https://www.naukri.com/mnjuser/profile"},"projects":[{"t":"Los Angeles Crime Analytics","m":"Oct 2026 · Power BI, DAX, Power Query","d":"Analysed Los Angeles crime data to find crime patterns, victim demographics, weapon usage and case status. Built interactive dashboards with cards and multiple visuals to show the most reported crimes and crime-code trends.","url":"https://github.com/Abi2720/Los-Angeles-Crime-Analytics"},{"t":"House Sales Data Analysis","m":"Sept 2026 · Python, Pandas, Matplotlib, Seaborn","d":"Analysed residential house sales (May–July 2014) to understand pricing and demand across cities and property types. Created 6+ charts comparing prices by bedrooms, bathrooms, floors, city and property condition.","url":"https://github.com/Abi2720/House-Sales-Data-Analysis-and-Visualization"},{"t":"Banking Management System","m":"Aug 2026 · Python, OOP, Tkinter","d":"Built a desktop banking app using classes, inheritance and encapsulation. It supports account creation, deposits, withdrawals and balance checks through a simple interface.","url":"https://github.com/Abi2720/Banking-Management-System"}],"skills":[{"l":"Languages","x":"Python, SQL"},{"l":"Database","x":"MySQL"},{"l":"Analysis","x":"Pandas, NumPy, data cleaning, exploratory data analysis"},{"l":"Visualisation","x":"Power BI, Matplotlib, Seaborn"},{"l":"Also","x":"Object-oriented programming, Microsoft Excel"},{"l":"Strengths","x":"Data interpretation, trend analysis, problem-solving, statistical analysis"}],"exp":[],"certs":[{"t":"Data analytics course","m":"IBM and Softlogic Systems (SLA) · Nov 2026","d":"Completed a certified course in data analytics."}],"edu":[{"t":"B.E. Robotics and Automation Engineering","m":"Sengunthar Engineering College, Tiruchengode · 2022–2026","d":"CGPA 7.5 / 10"},{"t":"Higher Secondary (HSC)","m":"Government Boys Higher Secondary School, Mangalampet · 2021–2022","d":"65%"},{"t":"SSLC","m":"Government Boys Higher Secondary School, Mangalampet · 2019–2020","d":"60%"}],"soft":"Team management · Communication · Teamwork · Creativity · Work ethic"}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(async function(){
+var C=window.CFG||{},sb=(C.url&&C.url.indexOf("http")===0)?supabase.createClient(C.url,C.key):null;
+var app=document.getElementById("app"),D=JSON.parse(document.getElementById("d").textContent),orig,isAdmin=false,editing=false;
+var vid=localStorage.getItem("vid")||(localStorage.setItem("vid",Math.random().toString(36).slice(2)),localStorage.getItem("vid"));
+var angle=0,paused=false,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function el(t,c,x,k,p){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(k)e.setAttribute("data-k",k);if(p)p.appendChild(e);return e}
+function track(kind,label){if(sb&&!isAdmin)sb.from("events").insert({kind:kind,label:label||null,visitor:vid,ref:(document.referrer||"").slice(0,100)}).then(function(){})}
+function link(p,txt,href,label,uk){var a=el("a",null,txt,null,p);a.href=href;a.setAttribute("data-u",uk||"");if(/^https?:/.test(href)){a.target="_blank";a.rel="noopener"}
+ a.addEventListener("click",function(e){if(editing&&uk){e.preventDefault();var v=prompt("New link for "+txt+":",a.getAttribute("href"));if(v){setPath(uk,v);render()}}else track("click",label)});return a}
+function cards(p,arr,k,gh){var g=el("div","grid",null,null,p);arr.forEach(function(it,i){var c=el("article","panel rv",null,null,g);c.id=k+i;
+ var d=el("button","del","✕",null,c);d.onclick=function(){if(confirm("Delete this item?")){collect();arr.splice(i,1);render()}};
+ el("h3",null,it.t,k+"."+i+".t",c);el("div","m",it.m,k+"."+i+".m",c);el("p",null,it.d,k+"."+i+".d",c);
+ if(gh&&it.url)link(c,"View on GitHub",it.url,"gh:"+it.t,k+"."+i+".url").className="btn"})}
+function addBtn(p,k,tpl){var b=el("button","edit","+ Add",null,p);b.style.marginLeft="1rem";b.onclick=function(){collect();D[k].unshift(JSON.parse(JSON.stringify(tpl)));render()}}
+function sec(id,title,k,tpl){var h=el("h2","rv",title,null,app);h.id=id;if(k)addBtn(h,k,tpl)}
+function render(){
+ app.textContent="";
+ var hero=el("header","hero",null,null,app),l=el("div",null,null,null,hero);
+ el("h1",null,D.name,"name",l);el("div","role",D.role,"role",l);el("p","bubble",D.tagline,"tagline",l);
+ if(D.open||editing){var b=el("div","badge",null,null,l);el("i",null,null,null,b);b.appendChild(document.createTextNode(D.open?"Open to work":"Not looking (hidden)"));if(editing){b.style.cursor="pointer";b.onclick=function(){D.open=!D.open;collect();render()}}}
+ var ph=el("div","photo",null,null,hero),im=el("img",null,null,null,ph);im.src="photo.jpg";im.alt="Portrait of Indiramurugan S";
+ var ring=el("div","ring",null,null,app),spin=el("div","spin",null,null,ring),n=D.projects.length,R=Math.max(260,n*115);
+ D.projects.forEach(function(p,i){var c=el("div","card3",null,null,spin);c.style.transform="rotateY("+(i*360/n)+"deg) translateZ("+R+"px)";
+  el("b",null,"0"+(i+1),null,c);el("h3",null,p.t,null,c);el("span",null,p.m.split("·")[0],null,c);
+  c.onclick=function(){track("open",p.t);var t=document.getElementById("projects"+i);t&&t.scrollIntoView({behavior:"smooth",block:"center"})}});
+ var ct=el("div","ctl",null,null,app);
+ [["‹",-1],["›",1]].forEach(function(x){var bt=el("button",null,x[0],null,ct);bt.setAttribute("aria-label",x[1]<0?"Previous":"Next");bt.onclick=function(){angle+=x[1]*360/Math.max(n,1)*-1}});
+ el("span",null," drag buttons or hover to pause",null,ct);
+ ring.onmouseenter=function(){paused=true};ring.onmouseleave=function(){paused=false};
+ spin.setAttribute("data-r",R);
+ sec("about","About");var a=el("div","panel rv",null,null,app);el("p",null,D.about,"about",a);
+ sec("projects","Projects","projects",{t:"New project",m:"Month Year · Tools",d:"Describe what you built.",url:"https://github.com/Abi2720"});cards(app,D.projects,"projects",true);
+ if(D.exp.length||editing){sec("experience","Experience","exp",{t:"Job title – Company",m:"Start – Present",d:"What you did and achieved."});cards(app,D.exp,"exp")}
+ sec("skills","Skills","skills",{l:"New skill",x:"Details"});var s=el("div","panel rv",null,null,app);
+ D.skills.forEach(function(k,i){var r=el("div","sk",null,null,s);el("b",null,k.l,"skills."+i+".l",r);var v=el("span",null,k.x,"skills."+i+".x",r);var d=el("button","del","✕",null,r);d.style.top="4px";d.onclick=function(){collect();D.skills.splice(i,1);render()}});
+ sec("certs","Certifications","certs",{t:"Certificate",m:"Issuer · Date",d:"What it covers."});cards(app,D.certs,"certs");
+ sec("education","Education","edu",{t:"Course",m:"Institute · Years",d:"Result"});cards(app,D.edu,"edu");
+ sec("soft","Soft skills");var so=el("div","panel rv",null,null,app);el("p",null,D.soft,"soft",so);
+ sec("contact","Contact");var c=el("div","panel contact rv",null,null,app),ln=el("div","links",null,null,c),k=D.contact;
+ link(ln,k.email,"mailto:"+k.email,"email","contact.email");link(ln,k.phone,"tel:"+k.phone.replace(/\s/g,""),"phone","");
+ link(ln,"LinkedIn",k.linkedin,"linkedin","contact.linkedin");link(ln,"GitHub",k.github,"github","contact.github");link(ln,"Naukri",k.naukri,"naukri","contact.naukri");
+ var rs=link(ln,"Download résumé","resume.pdf","resume","");rs.className="btn";rs.setAttribute("download","");
+ var f=el("form",null,null,null,c);f.innerHTML='<h3 style="margin-top:1rem">Send me a message</h3><input name="n" placeholder="Your name" required maxlength="80"><input name="e" type="email" placeholder="Your email" required maxlength="120"><textarea name="b" rows="4" placeholder="Message" required maxlength="2000"></textarea><div><button>Send message</button> <small id="fs"></small></div>';
+ f.onsubmit=async function(ev){ev.preventDefault();var s=f.querySelector("#fs");if(!sb){s.textContent="Form not connected yet.";return}
+  var r=await sb.from("messages").insert({name:f.n.value,email:f.e.value,body:f.b.value});s.textContent=r.error?"Could not send. Please email me instead.":"Sent! Thank you.";if(!r.error)f.reset()};
+ var ft=el("footer",null,"© 2026 Indiramurugan S · ",null,app),ad=el("a",null,isAdmin?"Admin":"Admin login",null,ft);ad.href="#";ad.onclick=function(e){e.preventDefault();if(!isAdmin)document.getElementById("login").showModal()};
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});
+ app.querySelectorAll(".rv").forEach(function(x){io.observe(x)});
+ if(editing)document.querySelectorAll("[data-k]").forEach(function(x){x.setAttribute("contenteditable","true")});
+}
+function setPath(p,v){var q=p.split("."),o=D;for(var i=0;i<q.length-1;i++)o=o[q[i]];o[q[q.length-1]]=v}
+function collect(){if(!editing)return;document.querySelectorAll("[data-k]").forEach(function(x){setPath(x.getAttribute("data-k"),x.textContent.trim())})}
+(function loop(){var sp=document.querySelector(".spin");if(sp){var R=+sp.getAttribute("data-r")||300;if(!paused&&!reduce)angle+=.12;sp.style.transform="translateZ(-"+R+"px) rotateY("+angle+"deg)"}requestAnimationFrame(loop)})();
+
+if(sb){try{var r=await sb.from("site").select("content").eq("id",1).maybeSingle();if(r.data&&r.data.content)D=r.data.content}catch(e){}}
+async function checkAdmin(){if(!sb)return;var s=await sb.auth.getSession();isAdmin=!!(s.data.session&&s.data.session.user.email===(C.admin||"indiramurugann@gmail.com"))}
+await checkAdmin();render();
+if(!isAdmin)track("visit");
+async function bar(){
+ var b=document.getElementById("bar");b.style.display="flex";b.textContent="";
+ var st=el("span","st","Loading stats…",null,b);
+ function btn(t,fn){var x=el("button",null,t,null,b);x.onclick=fn;return x}
+ var eb=btn("Edit page",function(){orig=JSON.stringify(D);editing=true;render();eb.hidden=true;sv.hidden=rv.hidden=false}),
+ sv=btn("Save",async function(){collect();editing=false;var r=await sb.from("site").upsert({id:1,content:D});render();eb.hidden=false;sv.hidden=rv.hidden=true;st.textContent=r.error?"Save failed: "+r.error.message:"Saved. Live for everyone."}),
+ rv=btn("Revert",function(){D=JSON.parse(orig);editing=false;render();eb.hidden=false;sv.hidden=rv.hidden=true});
+ sv.hidden=rv.hidden=true;
+ btn("Full dashboard",function(){location.href="dashboard.html"});
+ btn("Log out",async function(){await sb.auth.signOut();location.reload()});
+ var ev=await sb.from("events").select("kind,label,visitor").limit(10000),ms=await sb.from("messages").select("id,read").limit(1000);
+ var rows=ev.data||[],cnt=function(l){return rows.filter(function(x){return x.kind==="click"&&x.label===l}).length};
+ var vs=rows.filter(function(x){return x.kind==="visit"}),uniq={};vs.forEach(function(x){uniq[x.visitor]=1});
+ var m=ms.data||[],un=m.filter(function(x){return !x.read}).length,pr=rows.filter(function(x){return x.kind==="open"||(x.label||"").indexOf("gh:")===0}).length;
+ st.textContent="Visits "+vs.length+" · Unique "+Object.keys(uniq).length+" · Messages "+m.length+" ("+un+" new) · LinkedIn "+cnt("linkedin")+" · GitHub "+cnt("github")+" · Naukri "+cnt("naukri")+" · Project clicks "+pr;
+}
+if(isAdmin)bar();
+document.getElementById("lf").onsubmit=async function(ev){ev.preventDefault();if(!sb){document.getElementById("lerr").textContent="Connect Supabase first.";return}
+ var r=await sb.auth.signInWithPassword({email:le.value,password:lp.value});
+ if(r.error){document.getElementById("lerr").textContent="Login failed.";return}
+ location.reload()};
+})();
+</script>
+</body>
+</html>
